@@ -1,0 +1,14 @@
+{
+  "appName": "InfantRegCard Local",
+  "version": "1.0.0",
+  "salesEnabled": false,
+  "checkoutEnabled": false,
+  "proUnlocked": false,
+  "freeCsvRowLimit": 100,
+  "standards": [
+    "US CPSC 16 CFR Part 1130 (§§ 1130.1–1130.8, Figures 1 & 2, incl. 2024 additions 89 FR 85414 & 89 FR 87487) — 20 Mandatory Durable Infant or Toddler Product Categories",
+    "Double-Postcard Registration Form (>= 5.0\" x 7.0\", >= 0.007\" Stock, Pure Black Bold Helvetica Cap-Height >= 0.12\" / >= 0.10\", 100% Tz, 5.0mm x 7.0mm Dynamic Comb Blocks)",
+    "Native DeviceCMYK Vector Prepress PDF (2-Page 1:1 Duplex + US Letter Proof), Front/Back 1:1 SVG, Offline RFC4180 Batch CSV (<= 100 SKUs) & § 1130.7 Static Web Registration HTML Template"
+  ],
+  "nonCpscNotice": "Independent Offline Prepress Tool (Free Local Preview · salesEnabled: false) · Not affiliated with, endorsed by, or approved by the U.S. Consumer Product Safety Commission (CPSC) or the U.S. Postal Service (USPS). Does not forge USPS Business Reply Mail (BRM) barcodes, FIM marks, or permit numbers — affix prepaid First-Class postage or apply official USPS ABRM artwork. Validates public-domain eCFR 16 CFR Part 1130 layout rules locally in your browser (not legal advice)."
+}

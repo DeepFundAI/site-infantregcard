@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>InfantRegCard Local v1.0.0 — US CPSC 16 CFR Part 1130 Registration Card Prepress</title>
+  <meta name="description" content="100% browser-local US CPSC 16 CFR Part 1130 durable infant/toddler product double-postcard registration card generator. Outputs 2-page duplex DeviceCMYK PDF, US Letter Proof, 1:1 SVG, and §1130.7 web registration HTML.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://infantregcard.deepfundai.com/">
+  <meta property="og:title" content="InfantRegCard Local v1.0.0 — US CPSC 16 CFR Part 1130 Registration Card Prepress">
+  <meta property="og:description" content="100% browser-local US CPSC 16 CFR Part 1130 durable infant/toddler registration card generator: 20 categories, 5.0mm x 7.0mm comb grid, 100% Tz Native DeviceCMYK duplex PDF &amp; §1130.7 static HTML.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://infantregcard.deepfundai.com/">
+  <meta property="og:image" content="https://infantregcard.deepfundai.com/og-infantregcard.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2210%22%20fill%3D%22%230F172A%22%20stroke%3D%22%231D4ED8%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%2244%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22%231D4ED8%22%2F%3E%3Cline%20x1%3D%2210%22%20y1%3D%2233%22%20x2%3D%2254%22%20y2%3D%2233%22%20stroke%3D%22%2394A3B8%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%224%203%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2236%22%20width%3D%2244%22%20height%3D%2218%22%20rx%3D%223%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2224%22%20font-family%3D%22Helvetica%2CArial%2Csans-serif%22%20font-size%3D%2211%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFF%22%3E1130%3C%2Ftext%3E%3Ctext%20x%3D%2232%22%20y%3D%2249%22%20font-family%3D%22Helvetica%2CArial%2Csans-serif%22%20font-size%3D%2210%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%20fill%3D%22%230F172A%22%3ECARD%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="./css/infantregcard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand-mark">1130</span>
+        <div>
+          <span class="brand-title">InfantRegCard Local</span>
+          <span class="brand-sub">US CPSC 16 CFR Part 1130 Durable Infant Product Registration Card &amp; DeviceCMYK Prepress</span>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Primary">
+        <a class="nav-pill active" href="./">16 CFR 1130 Workbench</a>
+        <a class="nav-pill" href="./batch-csv/">Batch CSV (100 SKUs)</a>
+        <a class="nav-pill" href="./cfr-1130-guide/">CFR 1130 Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="disclosure-strip">Independent Offline Prepress Tool (Free Local Preview · salesEnabled: false) · Not affiliated with or endorsed by US CPSC or USPS. Never forges USPS BRM barcodes or FIM marks — affix prepaid First-Class postage or apply official USPS ABRM artwork (not legal advice).</div>
+
+    <section class="kpi-bar" aria-label="Live Compliance Metrics">
+      <div class="kpi-card"><div class="kpi-label">Card Trim &amp; Stock (§1130.6(a))</div><div class="kpi-val" id="kpi-size">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">5.0×7.0 mm Comb Grid (§1130.6(d))</div><div class="kpi-val" id="kpi-comb">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Typography &amp; Color (§1130.6(b))</div><div class="kpi-val" id="kpi-cap">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Compliance Gate</div><div class="kpi-val" id="kpi-gate">—</div></div>
+    </section>
+
+    <section class="preset-bar">
+      <div class="chip-group" id="preset-chips"></div>
+      <div class="chip-group">
+        <button type="button" class="btn" id="btn-export-json">Export JSON</button>
+        <label class="btn file-btn">Import JSON<input type="file" id="input-import-json" accept=".json,application/json"></label>
+      </div>
+    </section>
+
+    <div class="workbench-grid">
+      <form id="card-form" class="card" novalidate>
+        <div class="sec-head">1. Statutory Scope &amp; Card Dimensions (§1130.2(a) &amp; §1130.6(a))</div>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="f-categoryId">Durable Infant / Toddler Product Category (20 Mandatory Categories)</label>
+            <select id="f-categoryId" name="categoryId"></select>
+          </div>
+          <div class="field full">
+            <label class="check-row"><input type="checkbox" id="f-isCarSeatOrTravelSystem"><span>Car Seat or Travel System sold with Child Restraint System (Excluded under §1130.1(b) — governed by NHTSA 49 CFR 571.213)</span></label>
+          </div>
+          <div class="field"><label for="f-skuId">Internal SKU / Job Code</label><input type="text" id="f-skuId"></div>
+          <div class="field"><label for="f-stockThicknessIn">Card Stock Thickness (in, &gt;= 0.007)</label><input type="text" id="f-stockThicknessIn"></div>
+          <div class="field"><label for="f-cardWidthIn">Card Width (in, &gt;= 5.0)</label><input type="text" id="f-cardWidthIn"></div>
+          <div class="field"><label for="f-cardHeightIn">Card Height (in, &gt;= 7.0)</label><input type="text" id="f-cardHeightIn"></div>
+        </div>
+
+        <div class="sec-head">2. Online / Email Registration Channel &amp; Postal Zone (§1130.6(c), §1130.8(e))</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="f-registrationMode">Registration Channel</label>
+            <select id="f-registrationMode">
+              <option value="website">Website Registration (§1130.7)</option>
+              <option value="email">Email-Only Fallback (No Website · §1130.7(d))</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-postageMode">Bottom Front Postage Zone (USPS BRM Integrity)</label>
+            <select id="f-postageMode">
+              <option value="stamp_placeholder">Pre-Paid Postage Stamp / ABRM Box</option>
+              <option value="abrm_blank_zone">Blank Official USPS ABRM Drop-In Zone</option>
+            </select>
+          </div>
+          <div class="field full" id="wrap-website">
+            <div class="revealed-banner hidden"><span>Inactive Website field contains a validation error — edit or clear below.</span></div>
+            <label for="f-websiteUrl">Online Registration URL (Capital &amp; Lowercase)</label>
+            <input type="text" id="f-websiteUrl" placeholder="www.brand.com/register">
+          </div>
+          <div class="field full hidden" id="wrap-email">
+            <div class="revealed-banner hidden"><span>Inactive Email field contains a validation error — edit or clear below.</span></div>
+            <label for="f-registrationEmail">Registration E-mail Address (No-Website Mode)</label>
+            <input type="text" id="f-registrationEmail" placeholder="recall-reg@brand.com">
+          </div>
+          <div class="field full">
+            <label class="check-row"><input type="checkbox" id="f-includeQr"><span>Include Optional Vector CMYK QR Code (§1130.8(e) — must link directly to §1130.7 page)</span></label>
+          </div>
+          <div class="field full hidden" id="wrap-qr-url">
+            <div class="revealed-banner hidden"><span>Inactive QR URL field contains a validation error — edit or clear below.</span></div>
+            <label for="f-qrUrl">QR Destination URL (https://...)</label>
+            <input type="text" id="f-qrUrl" placeholder="https://www.brand.com/register">
+          </div>
+        </div>
+        <div class="sec-head">3. Manufacturer U.S. Contact &amp; Return Address (§1130.4(a), §1130.6(c)(2) &amp; (d)(1))</div>
+        <div class="field-grid">
+          <div class="field"><label for="f-manufacturerName">Manufacturer / Importer Name</label><input type="text" id="f-manufacturerName"></div>
+          <div class="field"><label for="f-brandName">Brand Name (Optional)</label><input type="text" id="f-brandName"></div>
+          <div class="field"><label for="f-careOf">Third-Party Processor c/o (Optional)</label><input type="text" id="f-careOf"></div>
+          <div class="field"><label for="f-phone">U.S. Telephone (Toll-Free Preferred)</label><input type="text" id="f-phone"></div>
+          <div class="field full"><label for="f-streetAddress">U.S. Street Address or P.O. Box</label><input type="text" id="f-streetAddress"></div>
+          <div class="field-grid-3 full-span">
+            <div class="field"><label for="f-city">City</label><input type="text" id="f-city"></div>
+            <div class="field"><label for="f-state">State (2-Letter)</label><input type="text" id="f-state"></div>
+            <div class="field"><label for="f-zip">ZIP / ZIP+4</label><input type="text" id="f-zip"></div>
+          </div>
+          <div class="field full">
+            <label class="check-row"><input type="checkbox" id="f-useSeparateReturnAddress"><span>Use Separate Return Mail Address on Bottom Front (e.g., P.O. Box)</span></label>
+          </div>
+          <div class="field full hidden" id="wrap-return-addr">
+            <div class="revealed-banner hidden"><span>Inactive Return Address field(s) contain a validation error — edit or clear below.</span></div>
+            <div class="field-grid">
+              <div class="field full"><label for="f-returnStreet">Return Street / P.O. Box</label><input type="text" id="f-returnStreet"></div>
+              <div class="field-grid-3 full-span">
+                <div class="field"><label for="f-returnCity">Return City</label><input type="text" id="f-returnCity"></div>
+                <div class="field"><label for="f-returnState">Return State</label><input type="text" id="f-returnState"></div>
+                <div class="field"><label for="f-returnZip">Return ZIP</label><input type="text" id="f-returnZip"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-head">4. Product Identification &amp; Manufacture Date (§1130.4(a)(1)–(3))</div>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="f-idMode">Model / Identifier Mode</label>
+            <select id="f-idMode">
+              <option value="name_and_number">Model Name &amp; Model Number (Standard)</option>
+              <option value="name_only">Model Name Only (§1130.4(a)(1))</option>
+              <option value="number_only">Model Number Only (§1130.4(a)(1))</option>
+              <option value="pin">Product Identification Number / PIN (§1130.4(a)(2))</option>
+            </select>
+          </div>
+          <div class="field" id="wrap-model-name">
+            <div class="revealed-banner hidden"><span>Inactive Model Name has a validation error — edit or clear below.</span></div>
+            <label for="f-modelName">Model Name</label><input type="text" id="f-modelName">
+          </div>
+          <div class="field" id="wrap-model-num">
+            <div class="revealed-banner hidden"><span>Inactive Model Number has a validation error — edit or clear below.</span></div>
+            <label for="f-modelNumber">Model Number</label><input type="text" id="f-modelNumber">
+          </div>
+          <div class="field full hidden" id="wrap-pin-num">
+            <div class="revealed-banner hidden"><span>Inactive PIN field has a validation error — edit or clear below.</span></div>
+            <label for="f-pinNumber">Product Identification Number (PIN)</label><input type="text" id="f-pinNumber">
+          </div>
+          <div class="field full">
+            <label for="f-manufactureDate">Manufacture Date (Month &amp; Year, e.g., January 2026 or 01/2026)</label>
+            <input type="text" id="f-manufactureDate">
+          </div>
+          <div class="field full">
+            <label class="check-row"><input type="checkbox" id="f-dateIsCoded"><span>Coded Manufacture Date (§1130.4(a)(3) — internal records decode to month &amp; year)</span></label>
+          </div>
+          <div class="field full">
+            <label class="check-row"><input type="checkbox" id="f-includeManufacturerOnBottomBack"><span>Also print Manufacturer Name inside Bottom-Back Product Box</span></label>
+          </div>
+        </div>
+      </form>
+      <aside class="sticky-col">
+        <section class="card">
+          <div class="card-title">
+            <span>Live 1:1 Vector Duplex Preview (Figures 1 &amp; 2)</span>
+            <div class="chip-group">
+              <button type="button" class="chip active" data-view="both">Both Sides</button>
+              <button type="button" class="chip" data-view="front">Front</button>
+              <button type="button" class="chip" data-view="back">Back</button>
+            </div>
+          </div>
+          <div id="preview-stage" class="preview-stage"></div>
+          <div class="export-grid">
+            <button type="button" class="btn btn-primary full" id="btn-pdf-print" disabled>1. Download 2-Page 1:1 Duplex DeviceCMYK Print PDF</button>
+            <button type="button" class="btn btn-dark full" id="btn-pdf-proof" disabled>2. Download US Letter Prepress Proof Sheet PDF</button>
+            <button type="button" class="btn" id="btn-svg-front" disabled>3. Front 1:1 SVG</button>
+            <button type="button" class="btn" id="btn-svg-back" disabled>4. Back 1:1 SVG</button>
+            <button type="button" class="btn full" id="btn-web-html" disabled>5. Download §1130.7 Static Web Registration HTML</button>
+          </div>
+          <div id="export-status" class="status-line hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span>16 CFR Part 1130 Compliance Audit &amp; Recovery</span></div>
+          <div id="compliance-alerts"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer-bar">
+    <div><strong>InfantRegCard Local v1.0.0</strong> · 100% Browser-Local Zero-Upload Prepress · 2-Page Duplex DeviceCMYK PDF, US Letter Proof, 1:1 SVG &amp; §1130.7 Web Template</div>
+    <div class="footer-disclaimer">Not affiliated with or endorsed by US CPSC or USPS. Never forges USPS BRM barcodes or FIM marks — affix prepaid First-Class postage or apply official USPS ABRM artwork. Not legal advice.</div>
+  </footer>
+  <script type="module" src="./js/app-main.mjs"></script>
+</body>
+</html>

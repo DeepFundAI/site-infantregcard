@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://infantregcard.deepfundai.com/sitemap.xml
